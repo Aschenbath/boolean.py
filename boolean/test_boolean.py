@@ -1344,6 +1344,17 @@ class CallabilityTestCase(unittest.TestCase):
                 for c in [True, False]:
                     assert exp(a=a, b=b, c=c) == (not (a or b and (a or not c)))
 
+    def test_true_and_false(self):
+        algebra = BooleanAlgebra()
+        assert algebra.TRUE(a=True) is True
+        assert algebra.FALSE(a=True) is False
+        assert algebra.parse("True & False")() is False
+        assert algebra.parse("True | False")() is True
+
+        for exp in (algebra.parse("a & True"), algebra.parse("a | False")):
+            for a in [True, False]:
+                assert exp(a=a) == a
+
     def test_negate_A_or_B(self):
         algebra = BooleanAlgebra()
         exp = algebra.parse("!(a|b)")
